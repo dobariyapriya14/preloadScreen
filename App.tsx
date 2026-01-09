@@ -11,14 +11,18 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppNavigation from './src/navigation/AppNavigation';
 import { useRef } from 'react';
 import { useScreenPreloader } from './src/navigation/useScreenPreloader';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 function App() {
   const routeNameRef = useRef<string | undefined>(undefined);
   const preloadNext = useScreenPreloader();
+  const queryClient = new QueryClient();
 
   return (
     <SafeAreaProvider>
-      <AppNavigation />
+      <QueryClientProvider client={queryClient}>
+        <AppNavigation />
+      </QueryClientProvider>
     </SafeAreaProvider>
   );
 }
